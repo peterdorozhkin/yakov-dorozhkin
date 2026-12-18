@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           </Link>
           <Link
             href="/"
-            className="font-label inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-link-light hover:bg-link-pale"
+            className="font-label inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-black hover:bg-black hover:text-white"
           >
             На главную
             <ArrowRightIcon className="h-3.5 w-3.5" />

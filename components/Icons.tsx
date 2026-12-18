@@ -148,14 +148,14 @@ export function VisitIcon({ format }: { format: "Кабинет" | "Онлайн
   return (
     <IconBase className="h-4 w-4">
       {format === "Кабинет" ? (
-        <path d="M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M2 21h20M12 6v6M9 9h6M9 21v-6h6v6" />
+        <path d="M2 11 12 3l10 8M5 9v11a1 1 0 0 0 1 1h4v-8h4v8h4a1 1 0 0 0 1-1V9" />
       ) : format === "Онлайн" ? (
         <>
           <rect x="2" y="6" width="13" height="12" rx="2.5" />
           <path d="m15 10 7-4v12l-7-4" />
         </>
       ) : (
-        <path d="m2 11 10-8 10 8M5 9v12h14V9M12 11v6m-3-3h6" />
+        <path d="M5 10 7 5.5A2 2 0 0 1 9 4h6a2 2 0 0 1 2 1.5L19 10M5 10h14l2 3v5H3v-5l2-3ZM5 18v2m14-2v2M6 14h2m8 0h2" />
       )}
     </IconBase>
   );

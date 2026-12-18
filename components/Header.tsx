@@ -61,14 +61,14 @@ export function Header() {
           </a>
           <a
             href="#contact"
-            className="font-label hidden items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition hover:brightness-95 sm:inline-flex"
+            className="font-label hidden items-center gap-2 whitespace-nowrap rounded-full bg-accent px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition hover:bg-black hover:text-white sm:inline-flex"
           >
             Записаться
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </a>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-white text-ink transition-colors hover:border-link-light lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-white text-ink transition-colors hover:border-black hover:bg-black hover:text-white lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
@@ -110,13 +110,13 @@ export function Header() {
             <li className="mt-2 flex flex-wrap gap-2.5 border-t border-ink/8 px-1 pt-4">
               <a
                 href={`tel:${site.phone}`}
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[12px] font-bold text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[12px] font-bold text-white transition-colors hover:bg-black hover:text-white"
               >
                 {site.phoneDisplay}
               </a>
               <a
                 href={site.telegram}
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[12px] font-bold text-ink"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[12px] font-bold text-ink transition-colors hover:bg-black hover:text-white"
                 rel="noreferrer"
                 target="_blank"
                 onClick={() => setOpen(false)}

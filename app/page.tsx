@@ -73,29 +73,29 @@ export default function HomePage() {
                 <div className="mt-8 grid max-w-[530px] grid-cols-2 gap-2 sm:grid-cols-[1.65fr_1fr_1fr]">
                   <a
                     href="#contact"
-                    className="col-span-2 sm:col-span-1 font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full bg-accent px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:brightness-95"
+                    className="col-span-2 sm:col-span-1 font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full bg-accent px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:bg-black hover:text-white"
                   >
                     Записаться на приём
                     <ArrowRightIcon className="h-4 w-4" />
                   </a>
                   <a
                     href={site.telegram}
-                    className="font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full border border-ink/15 bg-white px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:border-link-light hover:bg-link-pale"
+                    className="font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full border border-ink/15 bg-white px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:border-black hover:bg-black hover:text-white"
                     rel="noreferrer"
                     target="_blank"
                   >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current text-accent-deep">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-current">
                       <path d="M21 3 2 11l7 2 9-7-7 8v6l3-4 5 4 3-16q0-1-1-1Z" />
                     </svg>
                     Telegram
                   </a>
                   <a
                     href={site.whatsapp}
-                    className="font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full border border-ink/15 bg-white px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:border-link-light hover:bg-link-pale"
+                    className="font-label inline-flex items-center justify-center whitespace-nowrap gap-1.5 rounded-full border border-ink/15 bg-white px-2 py-3.5 text-[11px] font-bold uppercase tracking-[0.055em] text-ink transition hover:border-black hover:bg-black hover:text-white"
                     rel="noreferrer"
                     target="_blank"
                   >
-                    <ChatIcon className="h-4 w-4 text-accent-deep" />
+                    <ChatIcon className="h-4 w-4" />
                     WhatsApp
                   </a>
                 </div>
@@ -299,8 +299,8 @@ export default function HomePage() {
                     format={item.bookingFormat}
                     className={`font-label relative mt-8 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
                       featured
-                        ? "bg-black text-white hover:bg-neutral-800"
-                        : "bg-accent text-black hover:brightness-95"
+                        ? "bg-black text-white hover:bg-black"
+                        : "bg-accent text-black hover:bg-black hover:text-white"
                     }`}
                   >
                     Записаться
@@ -344,7 +344,7 @@ export default function HomePage() {
                 </div>
                 <a
                   href={site.sberUrl}
-                  className="font-label relative mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-ink/85"
+                  className="font-label relative mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-black"
                   rel="noreferrer"
                   target="_blank"
                 >
@@ -463,7 +463,7 @@ export default function HomePage() {
                 </p>
                 <a
                   href={site.whatsapp}
-                  className="font-label mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition hover:brightness-95"
+                  className="font-label mt-7 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition hover:bg-black hover:text-white"
                   rel="noreferrer"
                   target="_blank"
                 >
@@ -640,14 +640,14 @@ export default function HomePage() {
         <div className="grid grid-cols-2 gap-2 rounded-2xl border border-ink/8 bg-white/92 p-2 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.35)] backdrop-blur-xl">
           <a
             href={`tel:${site.phone}`}
-            className="font-label flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.06em] text-white"
+            className="font-label flex items-center justify-center gap-2 rounded-xl bg-ink px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.06em] text-white transition-colors hover:bg-black hover:text-white"
           >
             <PhoneIcon className="h-4 w-4" />
             Позвонить
           </a>
           <a
             href={site.telegram}
-            className="font-label flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.06em] text-ink"
+            className="font-label flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-center text-[11px] font-bold uppercase tracking-[0.06em] text-ink transition-colors hover:bg-black hover:text-white"
             rel="noreferrer"
             target="_blank"
           >

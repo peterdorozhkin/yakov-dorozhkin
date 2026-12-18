@@ -41,7 +41,7 @@ export function Reviews() {
           type="button"
           aria-expanded={expanded}
           aria-controls="reviews-list"
-          className="font-label mt-6 rounded-full border border-ink/15 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-link-light hover:bg-link-pale"
+          className="font-label mt-6 rounded-full border border-ink/15 px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-black hover:bg-black hover:text-white"
           onClick={() => setExpanded((v) => !v)}
         >
           {expanded ? "Свернуть отзывы" : `Показать ещё ${reviews.length - INITIAL_COUNT}`}

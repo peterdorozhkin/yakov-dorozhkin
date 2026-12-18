@@ -115,7 +115,7 @@ export function BookingForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="font-label w-full rounded-full bg-accent px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-ink transition hover:brightness-95 disabled:opacity-60"
+        className="font-label w-full rounded-full bg-accent px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-ink transition hover:bg-black hover:text-white disabled:opacity-60"
       >
         {status === "sending" ? "Отправляем…" : "Отправить заявку"}
       </button>
