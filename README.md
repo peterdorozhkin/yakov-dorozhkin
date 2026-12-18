@@ -1,3 +1,9 @@
+## Публикация и поиск
+
+Перед сборкой задайте `NEXT_PUBLIC_SITE_URL` — основной HTTPS-адрес сайта без пути. На Vercel при отсутствии этой переменной используется `VERCEL_PROJECT_PRODUCTION_URL`. Без обеих переменных ссылки ведут на localhost. После изменения адреса пересоберите сайт.
+
+После публикации проверьте `/robots.txt`, `/sitemap.xml` и canonical обеих страниц. Подтвердите сайт в Яндекс Вебмастере и Google Search Console, отправьте карту сайта и проверьте индексацию главной. Сверьте адрес кабинета, телефон и регион в Яндекс Бизнесе с данными на сайте.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,3 +40,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Заявки
+
+В настройках хостинга или в .env.local задайте серверные переменные и пересоберите приложение.
+
+- TELEGRAM_BOT_TOKEN — токен бота из @BotFather.
+- TELEGRAM_CHAT_ID — идентификатор закрытого чата получателя. Врач должен сначала запустить бота в Telegram. Проверьте принадлежность чата перед приёмом заявок.
+- RESEND_API_KEY — ключ отправки Resend.
+- BOOKING_FROM — почтовый адрес отправителя на подтверждённом домене Resend. Получатель указан в lib/site.ts.
+
+Для отправки заявки нужны обе настройки Resend. После приёма письма сервисом Resend сервер отправляет копию в Telegram. Если бот недоступен, письмо остаётся отправленным, а предупреждение записывается в журнал сервера. Прямые сообщения в личный чат не копируются. Секреты нельзя добавлять в Git или переменные NEXT_PUBLIC_.
