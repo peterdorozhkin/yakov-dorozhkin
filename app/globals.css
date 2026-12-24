@@ -169,3 +169,24 @@ details[open] .faq-icon {
   background-color: #000;
   color: #fff;
 }
+
+/* Callback form: give the cross-origin form the usable width on phones. */
+@media (max-width: 767px) {
+  #contact { padding-block: 3rem; }
+  #contact > div { padding-inline: 12px; }
+  #contact .contact-panel { padding: 20px 14px 14px; border-radius: 24px; }
+  #contact .contact-panel > .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #contact .contact-panel > .grid > * { min-width: 0; }
+  #contact .contact-panel > .grid > :first-child { overflow-wrap: anywhere; }
+  #contact .contact-panel > .grid > :first-child a[href^="tel:"] { font-size: clamp(25px, 8.3vw, 34px); }
+  #contact .contact-panel > .grid > :last-child { margin-inline: -10px; padding: 18px 10px 14px; border-radius: 20px; }
+  #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
+  #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 4px; }
+  #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
+  #contact iframe[title="Форма обратного звонка"] { display: block; width: 100%; max-width: 100%; min-width: 0; height: 510px; }
+  #contact iframe + p { padding-inline: 4px; overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  #contact > div { padding-inline: 8px; }
+  #contact iframe[title="Форма обратного звонка"] { height: 550px; }
+}
