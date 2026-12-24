@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRightIcon, LogoMark } from "@/components/Icons";
 import { site } from "@/lib/site";
+import { AnalyticsSettings } from "@/components/Metrika";
 
 export const metadata: Metadata = {
   title: "Конфиденциальность",
@@ -65,6 +66,13 @@ export default function PrivacyPage() {
               кроме случаев, прямо предусмотренных законом.
             </p>
             <p>
+              С вашего разрешения сайт использует Яндекс Метрику для статистики посещений.
+              Сервис может использовать файлы cookie и технические данные браузера.
+              Вебвизор, карты кликов, отслеживание ссылок и аналитика форм отключены; содержимое
+              полей не передаётся счётчику. Без согласия счётчик не загружается. Согласие можно
+              изменить в любое время: <AnalyticsSettings />.
+            </p>
+            <p>
               Контактные
               данные врача:{" "}
               <a
@@ -83,7 +91,7 @@ export default function PrivacyPage() {
               .
             </p>
             <p className="font-label border-t border-line pt-5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink/60">
-              Редакция от 18 декабря 2026 года
+              Редакция от 24 декабря 2026 года
             </p>
           </div>
         </div>

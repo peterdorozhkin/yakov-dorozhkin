@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { site, siteUrl, pageTitle as title, pageDescription as description } from "@/lib/site";
 import "./globals.css";
+import { Metrika } from "@/components/Metrika";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ru" className="h-full antialiased">
       <body className="min-h-full bg-bg font-sans text-ink">
         {children}
+        <Metrika />
       </body>
     </html>
   );

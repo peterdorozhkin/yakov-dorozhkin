@@ -66,7 +66,7 @@ export function BookingForm() {
   }
 
   return (
-    <form method="post" className="grid grid-cols-1 gap-5" onSubmit={onSubmit}>
+    <form method="post" className="ym-hide-content ym-disable-keys grid grid-cols-1 gap-5" onSubmit={onSubmit}>
       <input type="text" name="website" hidden tabIndex={-1} autoComplete="off" />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className={labelClass}>
