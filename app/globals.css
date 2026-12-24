@@ -188,5 +188,5 @@ details[open] .faq-icon {
 }
 @media (max-width: 360px) {
   #contact > div { padding-inline: 6px; }
-  #contact iframe[title="Форма обратного звонка"] { height: 500px; }
+  #contact iframe[title="Форма обратного звонка"] { height: 520px; min-width: 340px; max-width: none; zoom: 0.87; }
 }
