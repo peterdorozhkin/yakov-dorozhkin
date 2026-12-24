@@ -183,7 +183,7 @@ details[open] .faq-icon {
   #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
   #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 7px; }
   #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
-  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 460px; }
+  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 460px; clip-path: inset(0 0 0 8px); }
   #contact iframe + p { padding-inline: 7px; overflow-wrap: anywhere; }
 }
 @media (max-width: 360px) {
