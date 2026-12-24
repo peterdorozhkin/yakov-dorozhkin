@@ -10,6 +10,15 @@ cd "$WORK"
 printf '\nexport const dynamic = "force-static";\n' >> app/robots.ts
 printf '\nexport const dynamic = "force-static";\n' >> app/sitemap.ts
 STATIC_EXPORT=1 NEXT_PUBLIC_STATIC_BOOKING=1 NEXT_PUBLIC_SITE_URL=https://yakovdorozhkin.ru npm run build -- --webpack
+# Refuse to publish an uncompiled Tailwind import (HTML may otherwise look unstyled).
+node --input-type=module <<'JS'
+import fs from 'node:fs';
+const directory = 'out/_next/static/css';
+const css = fs.readdirSync(directory).filter(name => name.endsWith('.css')).map(name => fs.readFileSync(directory + '/' + name, 'utf8')).join('\n');
+if (!/\.flex\s*\{/.test(css) || !/\.grid\s*\{/.test(css) || /@tailwind\s+utilities/.test(css)) {
+  throw new Error('Production styles are incomplete: Tailwind utilities were not compiled.');
+}
+JS
 printf 'yakovdorozhkin.ru\n' > out/CNAME
 touch out/.nojekyll
 mkdir -p "$ROOT/out"
