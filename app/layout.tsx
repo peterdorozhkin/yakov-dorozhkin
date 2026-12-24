@@ -1,19 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Onest } from "next/font/google";
 import { site, siteUrl, pageTitle as title, pageDescription as description } from "@/lib/site";
 import "./globals.css";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
-
-const onest = Onest({
-  variable: "--font-onest",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -67,7 +54,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${inter.variable} ${onest.variable} h-full antialiased`}>
+    <html lang="ru" className="h-full antialiased">
       <body className="min-h-full bg-bg font-sans text-ink">
         {children}
       </body>

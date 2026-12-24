@@ -46,7 +46,7 @@ export default function HomePage() {
         <section id="top" className="hero-glow relative overflow-hidden border-b border-line">
           <div className="relative mx-auto max-w-[1180px] px-5 pb-16 pt-12 md:px-8 md:pb-20 md:pt-16 lg:pt-20">
             <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
-              <div className="rise">
+              <div className="min-w-0">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-semibold tracking-[-0.01em] text-ink sm:text-[13px]">
                   <span>{site.experienceYears} лет врачебного стажа</span>
                   <span aria-hidden className="hidden h-4 w-px bg-ink/15 sm:block" />
@@ -65,9 +65,8 @@ export default function HomePage() {
                 </h1>
 
                 <p className="mt-6 max-w-lg text-[16px] font-medium leading-[1.6] text-ink/75 md:text-[17px]">
-                  Психиатр-нарколог и психотерапевт в Королёве. Принимаю взрослых и подростков с 8 лет:
-                  тревожные и депрессивные расстройства, зависимости, нарушения сна, кризисные
-                  состояния. Кабинет в Королёве, онлайн и выезд на дом.
+                  Я психиатр-нарколог и психотерапевт. Принимаю в Королёве взрослых и детей с 8 лет.
+                  Ко мне обращаются с тревогой, паническими атаками, депрессией, бессонницей и зависимостями.
                 </p>
 
                 <div className="mt-8 grid max-w-[530px] grid-cols-2 gap-2 sm:grid-cols-[1.65fr_1fr_1fr]">
@@ -120,8 +119,8 @@ export default function HomePage() {
                   alt="Яков Николаевич Дорожкин"
                   width={454}
                   height={634}
+                  unoptimized
                   preload
-                  sizes="(max-width: 1024px) 80vw, 390px"
                   className="h-auto w-full rounded-[1.7rem]"
                 />
               </figure>
@@ -135,7 +134,7 @@ export default function HomePage() {
             index="01"
             eyebrow="Направления"
             title="С чем я работаю"
-            lead="Большинство обращений решается амбулаторно. На первой консультации уточняю диагноз, объясняю варианты лечения и, если нужно, подбираю препараты."
+            lead="Если трудно объяснить, что происходит, начните с того, что изменилось. Например, когда вы стали хуже спать или чего начали избегать из-за тревоги."
           />
 
           <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -182,8 +181,8 @@ export default function HomePage() {
                   Как проходит лечение
                 </h2>
                 <p className="mt-5 max-w-md text-[15px] leading-[1.6] text-muted">
-                  Работаю по принципам доказательной медицины. Психотерапия и препараты — не
-                  альтернативы, а инструменты, которые подбираются под конкретное состояние.
+                  На первой встрече расспрошу, что вас беспокоит и что вы уже пробовали.
+                  Обсудим, чем может помочь психотерапия и есть ли смысл назначать лекарства.
                 </p>
 
                 <div className="mt-7 max-w-md rounded-2xl border border-line bg-white p-5">
@@ -213,7 +212,7 @@ export default function HomePage() {
                       <span className="font-label flex h-9 w-9 items-center justify-center rounded-full bg-accent text-[11px] font-bold text-ink">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/55">
+                      <span className="font-label text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/75">
                         0{index + 1} / 04
                       </span>
                     </div>
@@ -237,7 +236,7 @@ export default function HomePage() {
             index="03"
             eyebrow="Стоимость"
             title="Форматы приёма"
-            lead="Первичная консультация — 40–60 минут. Повторные встречи, онлайн-наблюдение и выезд обсуждаются индивидуально."
+            lead="Первый приём в Королёве длится 40–60 минут. Повторно можно встретиться по видеосвязи. Если сложно приехать в кабинет, обсудим выезд на дом."
           />
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -319,7 +318,7 @@ export default function HomePage() {
               index="04"
               eyebrow="Отзывы"
               title="Отзывы пациентов"
-              lead="Тексты приведены с публичного профиля врача на СберЗдоровье (DocDoc)."
+              lead="Отзывы пациентов с сайта СберЗдоровье (DocDoc)."
             />
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[310px_1fr] lg:gap-7">
@@ -607,7 +606,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="flex flex-col gap-2.5 md:items-end">
-            <a href="/privacy" className="transition-colors hover:text-link-light">
+            <a href="/privacy/" className="transition-colors hover:text-link-light">
               Конфиденциальность
             </a>
             <a

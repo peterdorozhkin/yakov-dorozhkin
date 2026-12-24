@@ -30,8 +30,8 @@
   --color-accent-deep: var(--accent-deep);
   --color-accent-soft: var(--accent-soft);
   --color-accent-pale: var(--accent-pale);
-  --font-sans: var(--font-inter);
-  --font-label: var(--font-onest);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-label: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
 
 html {
@@ -56,7 +56,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
   overflow-x: clip;
 }
 
@@ -141,16 +141,7 @@ details[open] .faq-icon {
   color: white;
 }
 
-@keyframes rise {
-  from { transform: translateY(8px); }
-  to { transform: translateY(0); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 420ms cubic-bezier(.22, 1, .36, 1);
-  }
-
   a[href="#contact"] svg {
     transition: transform 180ms ease-out;
   }

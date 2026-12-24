@@ -10,7 +10,7 @@ export function JsonLd() {
         name: site.fullName,
         alternateName: site.name,
         description:
-          "Психиатр, нарколог и психотерапевт. Частный приём взрослых и подростков с 8 лет в Королёве, онлайн и с выездом на дом.",
+          "Психиатр, нарколог и психотерапевт. Частный приём взрослых и детей с 8 лет в Королёве, онлайн и с выездом на дом.",
         url: siteUrl,
         image: `${siteUrl}/dorozhkin-portrait.webp`,
         telephone: site.phone,

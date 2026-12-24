@@ -29,6 +29,8 @@ export function BookingLink({ format, className, children }: {
   );
 }
 
+const staticBooking = process.env.NEXT_PUBLIC_STATIC_BOOKING === "1";
+
 export function BookingForm() {
   const [status, setStatus] = useState<"ready" | "sending" | "sent" | "failed">("ready");
 
@@ -36,6 +38,13 @@ export function BookingForm() {
     event.preventDefault();
     if (status === "sending") return;
     const data = Object.fromEntries(new FormData(event.currentTarget));
+    if (staticBooking) {
+      if (data.website) return;
+      const body = ["Здравствуйте! Хотел(а) бы записаться на приём.", "Имя: " + data.name, "Телефон: " + data.phone, "Формат: " + data.format].join("\n");
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Заявка на приём")}&body=${encodeURIComponent(body)}`;
+      setStatus("sent");
+      return;
+    }
     setStatus("sending");
     try {
       const response = await fetch("/api/booking", {
@@ -50,7 +59,7 @@ export function BookingForm() {
     }
   }
 
-  if (status === "sent") {
+  if (status === "sent" && !staticBooking) {
     return <p role="status" className="rounded-2xl bg-accent-soft p-5">
       Заявка отправлена врачу. Дождитесь подтверждения времени приёма.
     </p>;
@@ -93,7 +102,7 @@ export function BookingForm() {
           {bookingFormats.map(format => <option key={format}>{format}</option>)}
         </select>
       </label>
-      <label className={labelClass}>
+      {!staticBooking && <label className={labelClass}>
         Комментарий
         <textarea
           name="message"
@@ -101,15 +110,16 @@ export function BookingForm() {
           className={`${inputClass} resize-y font-sans text-[15px] font-normal normal-case tracking-normal placeholder:font-normal`}
           placeholder="Удобное время для связи. Не указывайте медицинские сведения."
         />
-      </label>
+      </label>}
+      {staticBooking && status === "sent" && <p role="status" className="rounded-xl bg-accent-soft p-3 text-sm">Откроется черновик письма. Проверьте его и нажмите «Отправить» в почтовой программе. Если она не открылась, <a className="underline" href={`mailto:${site.email}`}>напишите врачу</a> или позвоните.</p>}
       {status === "failed" && (
         <p role="alert">Не удалось подтвердить отправку. Напишите на <a className="underline" href={`mailto:${site.email}`}>{site.email}</a> или позвоните врачу.</p>
       )}
       <label className="flex items-start gap-2 text-xs leading-relaxed text-muted">
         <input type="checkbox" name="consent" required className="mt-1 accent-accent-deep" />
         <span>
-          Согласен на передачу данных врачу по электронной почте и через Telegram для записи согласно{" "}
-          <a href="/privacy" className="text-accent-deep underline hover:text-link-hover">политике конфиденциальности</a>.
+          {staticBooking ? "Согласен подготовить письмо врачу для записи. Данные не отправляются с сайта. Подробнее в " : "Согласен на передачу данных врачу по электронной почте и через Telegram для записи согласно "}
+          <a href="/privacy/" className="text-accent-deep underline hover:text-link-hover">политике конфиденциальности</a>.
         </span>
       </label>
       <button
@@ -117,7 +127,7 @@ export function BookingForm() {
         disabled={status === "sending"}
         className="font-label w-full rounded-full bg-accent px-5 py-3.5 text-xs font-bold uppercase tracking-wide text-ink transition hover:bg-black hover:text-white disabled:opacity-60"
       >
-        {status === "sending" ? "Отправляем…" : "Отправить заявку"}
+        {staticBooking ? "Подготовить письмо" : status === "sending" ? "Отправляем…" : "Отправить заявку"}
       </button>
     </form>
   );
