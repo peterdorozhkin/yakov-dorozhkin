@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import { BookingForm, BookingLink } from "@/components/BookingForm";
+import { yandexBookingForm } from "@/lib/booking-form";
 import { FaqList } from "@/components/FaqList";
 import { Header } from "@/components/Header";
 import {
@@ -574,10 +575,10 @@ export default function HomePage() {
 
                 <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_32px_75px_-52px_rgba(0,0,0,0.35)] md:p-8">
                   <h3 className="text-[24px] font-bold tracking-[-0.03em] text-ink">
-                    Оставить заявку
+                    {yandexBookingForm ? "Заказать обратный звонок" : "Оставить заявку"}
                   </h3>
                   <p className="mt-2 text-[14px] text-muted">
-                    Напишу в мессенджере или перезвоню в рабочее время.
+                    {yandexBookingForm ? "Укажите только имя и телефон. Перезвоню в рабочее время." : "Напишу в мессенджере или перезвоню в рабочее время."}
                   </p>
                   <div className="mt-6">
                     <BookingForm />
