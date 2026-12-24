@@ -42,7 +42,8 @@ function YandexCallbackForm({ href, embed }: { href: string; embed: string }) {
         src={embed}
         loading="lazy"
         referrerPolicy="no-referrer"
-        className="block h-[510px] w-full rounded-xl border-0 bg-white sm:h-[480px]"
+        className="block h-[550px] w-full rounded-xl border-0 bg-white sm:h-[480px]"
+        style={{ colorScheme: "light" }}
       />
       <p className="text-xs leading-relaxed text-muted">
         Если форма не открылась, <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent-deep underline hover:text-link-hover">откройте её в новой вкладке</a> или <a href={`tel:${site.phone}`} className="text-accent-deep underline hover:text-link-hover">позвоните</a>.
