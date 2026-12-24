@@ -57,24 +57,21 @@ export function Metrika() {
     lastPath.current = pathname;
   }, [choice, pathname]);
 
-  if (choice !== null) return null;
-  function choose(value: Choice) { saveChoice(value); }
-  return (
-    <aside aria-label="Настройки аналитики" className="fixed inset-x-4 bottom-24 z-[70] mx-auto max-w-[410px] rounded-2xl border border-line bg-white p-4 text-ink shadow-lg md:inset-x-auto md:bottom-5 md:right-5">
-      <p className="text-sm font-bold">Помогите улучшить сайт</p>
-      <p className="mt-1 text-xs leading-relaxed text-muted">Яндекс Метрика собирает статистику посещений с вашего разрешения. Запись действий и аналитика форм отключены. <a href="/privacy/" className="underline">Подробнее</a>.</p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" className="rounded-full border border-ink/15 px-4 py-2 text-xs font-semibold" onClick={() => choose("no")}>Не разрешать</button>
-        <button type="button" className="rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white" onClick={() => choose("yes")}>Разрешить аналитику</button>
-      </div>
-    </aside>
-  );
+  return null;
 }
 
 export function AnalyticsSettings() {
-  function reset() {
-    try { localStorage.removeItem(KEY); } catch { /* browser blocks storage */ }
-    window.location.reload();
+  const choice = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+  function choose(value: Choice) {
+    saveChoice(value);
+    if (value === "no") window.location.reload();
   }
-  return <button type="button" onClick={reset} className="font-semibold text-ink underline underline-offset-4">Изменить настройки аналитики</button>;
+  return (
+    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span>{choice === "yes" ? "Аналитика включена." : "Аналитика выключена."}</span>
+      <button type="button" className="font-semibold text-ink underline underline-offset-4" onClick={() => choose(choice === "yes" ? "no" : "yes")}>
+        {choice === "yes" ? "Отключить аналитику" : "Разрешить аналитику"}
+      </button>
+    </span>
+  );
 }
