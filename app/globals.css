@@ -173,7 +173,6 @@ details[open] .faq-icon {
 /* The embedded provider reserves an 8px indicator gutter before the fields.
    Conceal this decorative marker, not the consent control or validation. */
 #contact iframe[title="Форма обратного звонка"] { clip-path: inset(0 0 0 8px); height: 420px; }
-#contact iframe[title="Форма обратного звонка"] + p.leading-relaxed { display: none; }
 
 /* Callback form: give the cross-origin form the usable width on phones. */
 @media (max-width: 767px) {
