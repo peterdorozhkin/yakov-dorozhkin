@@ -170,11 +170,15 @@ details[open] .faq-icon {
   color: #fff;
 }
 
+/* The embedded provider reserves an 8px indicator gutter before the fields.
+   Conceal this decorative marker, not the consent control or validation. */
+#contact iframe[title="Форма обратного звонка"] { clip-path: inset(0 0 0 8px); }
+
 /* Callback form: give the cross-origin form the usable width on phones. */
 @media (max-width: 767px) {
   #contact { padding-block: 3rem; }
-  #contact > div { padding-inline: 8px; }
-  #contact .contact-panel { padding: 20px 10px 10px; border-radius: 24px; }
+  #contact > div { padding-inline: 0; }
+  #contact .contact-panel { padding: 24px 18px 18px; border-radius: 0; border-inline: 0; }
   #contact .contact-panel > .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   #contact .contact-panel > .grid > * { min-width: 0; }
   #contact .contact-panel > .grid > :first-child { overflow-wrap: anywhere; }
@@ -183,10 +187,10 @@ details[open] .faq-icon {
   #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
   #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 7px; }
   #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
-  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 460px; clip-path: inset(0 0 0 8px); }
+  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 460px; }
   #contact iframe + p { padding-inline: 7px; overflow-wrap: anywhere; }
 }
 @media (max-width: 360px) {
-  #contact > div { padding-inline: 6px; }
+  #contact .contact-panel { padding-inline: 16px; }
   #contact iframe[title="Форма обратного звонка"] { height: 520px; min-width: 340px; max-width: none; zoom: 0.87; }
 }
