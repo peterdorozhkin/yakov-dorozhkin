@@ -37,14 +37,16 @@ const staticBooking = process.env.NEXT_PUBLIC_STATIC_BOOKING === "1";
 function YandexCallbackForm({ href, embed }: { href: string; embed: string }) {
   return (
     <div className="ym-hide-content ym-disable-keys space-y-3">
-      <iframe
-        title="Форма обратного звонка"
-        src={embed}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        className="block h-[550px] w-full rounded-xl border-0 bg-white sm:h-[480px]"
-        style={{ colorScheme: "light" }}
-      />
+      <div className="booking-form-viewport">
+        <iframe
+          title="Форма обратного звонка"
+          src={embed}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          className="block border-0 bg-white"
+          style={{ colorScheme: "light" }}
+        />
+      </div>
       <p className="text-xs leading-relaxed text-muted">
         Если форма не открылась, <a href={href} target="_blank" rel="noopener noreferrer" className="text-accent-deep underline hover:text-link-hover">откройте её в новой вкладке</a> или <a href={`tel:${site.phone}`} className="text-accent-deep underline hover:text-link-hover">позвоните</a>.
       </p>
