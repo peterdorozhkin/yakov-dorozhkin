@@ -170,10 +170,11 @@ details[open] .faq-icon {
   color: #fff;
 }
 
-/* Crop the provider's 8px marker gutter at the wrapper, never transform,
-   zoom, or clip the iframe itself (mobile Safari hit-testing). */
-#contact .booking-form-viewport { width: 100%; min-width: 0; overflow: hidden; }
-#contact .booking-form-viewport iframe { display: block; width: calc(100% + 8px); max-width: none; min-width: 0; margin-left: -8px; height: 480px; border-radius: 0; }
+/* Keep the embedded document at native size, with a non-interactive
+   white edge covering only the decorative required marker. */
+#contact .booking-form-viewport { position: relative; width: 100%; min-width: 0; }
+#contact .booking-form-viewport iframe { display: block; width: 100%; max-width: 100%; min-width: 0; height: 480px; border: 0; border-radius: 0; }
+#contact .booking-form-viewport::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: white; pointer-events: none; }
 
 /* Callback form: give the cross-origin form the usable width on phones. */
 @media (max-width: 767px) {
@@ -184,15 +185,18 @@ details[open] .faq-icon {
   #contact .contact-panel > .grid > * { min-width: 0; }
   #contact .contact-panel > .grid > :first-child { overflow-wrap: anywhere; }
   #contact .contact-panel > .grid > :first-child a[href^="tel:"] { font-size: clamp(25px, 8.3vw, 34px); }
-  #contact .contact-panel > .grid > :last-child { margin-inline: -7px; padding: 24px 16px 20px; border-radius: 20px; }
+  #contact .contact-panel > .grid > :last-child { margin-inline: -7px; padding: 24px 12px 20px; border-radius: 20px; }
   #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
   #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 0; }
   #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
-  #contact .booking-form-viewport iframe { height: 540px; }
+  #contact .booking-form-viewport iframe { height: 480px; }
   #contact .booking-form-viewport + p { overflow-wrap: anywhere; }
+}
+@media (min-width: 361px) and (max-width: 380px) {
+  #contact .booking-form-viewport { margin-inline: -5px; width: calc(100% + 10px); }
 }
 @media (max-width: 360px) {
   #contact .contact-panel { padding-inline: 16px; }
   #contact .contact-panel > .grid > :last-child { padding-inline: 12px; }
-  #contact .booking-form-viewport iframe { height: 580px; }
+  #contact .booking-form-viewport iframe { height: 540px; }
 }

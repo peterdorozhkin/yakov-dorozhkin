@@ -41,9 +41,10 @@ function YandexCallbackForm({ href, embed }: { href: string; embed: string }) {
         <iframe
           title="Форма обратного звонка"
           src={embed}
-          loading="lazy"
+          width="100%"
+          height="480"
           referrerPolicy="no-referrer"
-          className="block border-0 bg-white"
+          className="block w-full border-0 bg-white"
           style={{ colorScheme: "light" }}
         />
       </div>
