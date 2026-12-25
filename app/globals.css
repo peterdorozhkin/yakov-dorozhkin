@@ -172,7 +172,7 @@ details[open] .faq-icon {
 
 /* The embedded provider reserves an 8px indicator gutter before the fields.
    Conceal this decorative marker, not the consent control or validation. */
-#contact iframe[title="Форма обратного звонка"] { clip-path: inset(0 0 0 8px); }
+#contact iframe[title="Форма обратного звонка"] { clip-path: inset(0 0 0 8px); height: 420px; }
 
 /* Callback form: give the cross-origin form the usable width on phones. */
 @media (max-width: 767px) {
@@ -183,14 +183,14 @@ details[open] .faq-icon {
   #contact .contact-panel > .grid > * { min-width: 0; }
   #contact .contact-panel > .grid > :first-child { overflow-wrap: anywhere; }
   #contact .contact-panel > .grid > :first-child a[href^="tel:"] { font-size: clamp(25px, 8.3vw, 34px); }
-  #contact .contact-panel > .grid > :last-child { margin-inline: -7px; padding: 18px 0 12px; border-radius: 20px; }
+  #contact .contact-panel > .grid > :last-child { margin-inline: -7px; padding: 22px 6px 16px; border-radius: 20px; }
   #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
-  #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 7px; }
+  #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 8px; }
   #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
-  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 460px; }
-  #contact iframe + p { padding-inline: 7px; overflow-wrap: anywhere; }
+  #contact iframe[title="Форма обратного звонка"] { display: block; width: calc(100% + 6px); margin-inline: -6px 0; max-width: none; min-width: 0; height: 420px; }
+  #contact iframe + p { padding-inline: 8px; overflow-wrap: anywhere; }
 }
 @media (max-width: 360px) {
   #contact .contact-panel { padding-inline: 16px; }
-  #contact iframe[title="Форма обратного звонка"] { height: 520px; min-width: 340px; max-width: none; zoom: 0.87; }
+  #contact iframe[title="Форма обратного звонка"] { height: 450px; min-width: 340px; max-width: none; zoom: 0.87; }
 }
