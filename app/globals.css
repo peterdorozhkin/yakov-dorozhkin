@@ -74,11 +74,6 @@ body {
   outline-offset: 3px;
 }
 
-#contact select[name="format"]:focus {
-  outline: none;
-  box-shadow: none;
-}
-
 .hero-glow {
   background:
     radial-gradient(ellipse 42% 52% at 80% 20%, rgba(181, 222, 255, 0.62), transparent 70%),

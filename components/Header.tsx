@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon, ChatIcon, LogoMark } from "@/components/Icons";
 import { site } from "@/lib/site";
 
@@ -15,11 +15,15 @@ const links = [
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -28,7 +32,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/6 bg-white/88 backdrop-blur-xl">
       <div className="mx-auto flex h-[74px] max-w-[1180px] items-center justify-between gap-4 px-5 md:px-8">
-        <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="Яков Дорожкин — на главную">
+        <a href="#top" className="flex shrink-0 items-center gap-3">
           <LogoMark className="h-8 w-auto sm:h-9" />
           <span className="leading-none">
             <span className="block whitespace-nowrap text-[1.05rem] font-bold tracking-[-0.025em] text-ink">
@@ -38,6 +42,7 @@ export function Header() {
               психиатр · нарколог · психотерапевт
             </span>
           </span>
+        <span className="sr-only"> — на главную</span>
         </a>
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Разделы сайта">
@@ -67,6 +72,7 @@ export function Header() {
             <ArrowRightIcon className="h-3.5 w-3.5" />
           </a>
           <button
+            ref={menuButton}
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink/10 bg-white text-ink transition-colors hover:border-black hover:bg-black hover:text-white lg:hidden"
             aria-expanded={open}
@@ -86,9 +92,9 @@ export function Header() {
         </div>
       </div>
 
-      {open ? (
-        <nav
+      <nav
           id="mobile-nav"
+          hidden={!open}
           className="border-t border-ink/6 bg-white shadow-[0_24px_50px_-30px_rgba(0,0,0,0.3)] lg:hidden"
           aria-label="Мобильная навигация"
         >
@@ -127,7 +133,6 @@ export function Header() {
             </li>
           </ul>
         </nav>
-      ) : null}
     </header>
   );
 }

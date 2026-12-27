@@ -6,6 +6,7 @@ import { ArrowRightIcon, LogoMark } from "@/components/Icons";
 export const metadata: Metadata = {
   title: "Согласие на обработку персональных данных",
   robots: { index: false, follow: true },
+  alternates: { canonical: "/consent/" },
 };
 
 export default function ConsentPage() {
@@ -13,7 +14,7 @@ export default function ConsentPage() {
     <>
       <header className="sticky top-0 z-50 border-b border-ink/6 bg-white/88 backdrop-blur-xl">
         <div className="mx-auto flex h-[74px] max-w-[1180px] items-center justify-between gap-4 px-5 md:px-8">
-          <Link href="/" className="flex items-center gap-3" aria-label="На главную">
+          <Link href="/" className="flex items-center gap-3" aria-label="Яков Дорожкин — на главную">
             <LogoMark className="h-8 w-auto sm:h-9" />
             <span className="font-bold text-ink">Яков Дорожкин</span>
           </Link>

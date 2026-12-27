@@ -18,7 +18,7 @@ export default function PrivacyPage() {
     <>
       <header className="sticky top-0 z-50 border-b border-ink/6 bg-white/88 backdrop-blur-xl">
         <div className="mx-auto flex h-[74px] max-w-[1180px] items-center justify-between gap-4 px-5 md:px-8">
-          <Link href="/" className="flex items-center gap-3" aria-label="Яков Дорожкин — на главную">
+          <Link href="/" className="flex items-center gap-3">
             <LogoMark className="h-8 w-auto sm:h-9" />
             <span className="leading-none">
               <span className="block text-[1.05rem] font-bold tracking-[-0.025em] text-ink">
@@ -28,6 +28,7 @@ export default function PrivacyPage() {
                 психиатр · нарколог · психотерапевт
               </span>
             </span>
+          <span className="sr-only"> — на главную</span>
           </Link>
           <Link
             href="/"

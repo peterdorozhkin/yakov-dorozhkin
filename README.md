@@ -63,3 +63,33 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 В кабинете Яндекс Форм настройте уведомление на существующий Gmail **без имени, телефона, данных ответа или медицинских сведений** — только нейтральное сообщение и фиксированная ссылка на закрытый кабинет ответов. Не добавляйте переменные с ответами в уведомление Gmail, вложения, публичную статистику или передачу в мессенджеры. Для новых заявок с подтверждённым согласием настройте отдельное письмо в указанный владельцем закрытый ящик Яндекс Почты: только имя и телефон. Старые ответы не пересылайте. Подтвердите возможность анонимного заполнения без регистрации и отдельное обязательное согласие со ссылкой на `/consent/`. Настройте CAPTCHA, если она доступна, и приватный доступ к ответам. Включите светлую пользовательскую тему в фирменных цветах: белая карточка без внутренних отступов, поля на всю ширину (фон #F4F6FA), основной акцент #141416, кнопка на всю ширину с фоном #E1EDFF, скругление 32 px, обычное начертание вопросов. Не скрывайте обязательное согласие и атрибуцию Яндекса. Настройки темы сохраняются в Яндекс Формах и применяются к уже опубликованному iframe.
 
 До публикации проверьте правовые основания обработки и необходимость уведомления Роскомнадзора, согласуйте документ согласия и порядок удаления обработанных заявок с владельцем сайта. При необходимости тестируйте только явно искусственные значения. Не отправляйте реальные контакты пациентов при проверке.
+
+## Local quality checks
+
+Use Node.js 22.x (`nvm use`) and `npm ci`. This project keeps the public page
+as Server Components, with narrowly scoped client components for interactive
+navigation, review disclosure, analytics consent and the optional booking fallback.
+
+```bash
+npm run check          # strict lint, generated route types, unit tests, dependency audit
+npm run build:pages    # verified static export; no publication
+npx playwright install chromium
+npm run test:e2e       # desktop/mobile navigation, form fixture, WCAG, SEO
+python3 -m http.server 3002 --bind 127.0.0.1 --directory out
+```
+
+The browser suite uses a synthetic Yandex form response and blocks other external
+requests. It checks placement and input focus, never submits a real application
+and cannot certify accessibility or availability of the external form itself.
+The fallback server booking endpoint validates request origin, media type,
+streamed body size, consent, format and field limits; it returns no-store replies
+and only keeps short-lived keyed rate-limit digests in memory. Multi-instance
+server deployment would require a shared rate-limit backend. It is not shipped
+with the static production export. Server mode includes security response
+headers; HTTP header configuration on GitHub Pages is controlled by the host.
+
+The GitHub Actions **Quality gates** workflow produces a tested static artifact
+only after the checks pass. Production deployment remains an explicit separate
+approval through the existing GitHub Pages publishing repository; CI never pushes
+production files or uses booking secrets. Lighthouse scores are device- and
+network-dependent; they are measurements, not guaranteed percentages.

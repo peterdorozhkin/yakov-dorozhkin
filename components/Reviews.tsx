@@ -21,7 +21,7 @@ export function Reviews() {
               <h3 className="text-[16px] font-bold leading-tight tracking-[-0.02em] text-ink">
                 {review.name}
               </h3>
-              <time className="font-label shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/60">
+              <time dateTime={review.dateTime} className="font-label shrink-0 pt-0.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-ink/60">
                 {review.date}
               </time>
             </header>
