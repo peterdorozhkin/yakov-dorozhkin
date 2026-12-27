@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fc;
+  --surface-2: #edf2fa;
+  --paper: #ffffff;
+  --ink: #080808;
+  --muted: #565b64;
+  --line: #e2e5ec;
+  --accent: #e1edff;
+  --accent-deep: #000000;
+  --accent-soft: #edf4ff;
+  --accent-pale: #f6f9ff;
+}
+
+@theme inline {
+  --color-hero-dot: #59d1b2;
+  --color-link-hover: #000000;
+  --color-link-pale: #eeedf6;
+  --color-link-light: #d7d2f3;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-pale: var(--accent-pale);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-label: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+[id] {
+  scroll-margin-top: 92px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 42% 52% at 80% 20%, rgba(181, 222, 255, 0.62), transparent 70%),
+    radial-gradient(ellipse 38% 52% at 98% 56%, rgba(255, 200, 234, 0.62), transparent 72%),
+    radial-gradient(ellipse 36% 44% at 62% 12%, rgba(228, 212, 255, 0.62), transparent 75%),
+    radial-gradient(ellipse 40% 45% at 15% 88%, rgba(196, 214, 255, 0.25), transparent 72%),
+    #ffffff;
+}
+
+.contact-panel,
+.pastel-card {
+  background:
+    radial-gradient(ellipse 46% 72% at 8% 26%, rgba(178, 219, 255, 0.78), transparent 72%),
+    radial-gradient(ellipse 40% 60% at 52% 70%, rgba(255, 255, 255, 0.55), transparent 74%),
+    radial-gradient(ellipse 48% 80% at 94% 62%, rgba(255, 196, 235, 0.72), transparent 72%),
+    linear-gradient(112deg, #d2ebff 0%, #e8ddff 52%, #ffd9ee 100%);
+}
+
+.fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.accent-underline {
+  background-image: linear-gradient(transparent 76%, var(--color-hero-dot) 76%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 80;
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: white;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a[href="#contact"] svg {
+    transition: transform 180ms ease-out;
+  }
+
+  a[href="#contact"]:focus-visible svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a[href="#contact"]:hover svg {
+    transform: translateX(3px);
+  }
+
+  #help li {
+    transition: transform 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  #help li:hover {
+    transform: translateY(-3px);
+  }
+}
+
+:is(a, button).bg-accent:active {
+  background-color: #000;
+  color: #fff;
+}
+
+/* Keep the embedded document at native size, with a non-interactive
+   white edge covering only the decorative required marker. */
+#contact .booking-form-viewport { position: relative; width: 100%; min-width: 0; }
+#contact .booking-form-viewport iframe { display: block; width: 100%; max-width: 100%; min-width: 0; height: 480px; border: 0; border-radius: 0; }
+#contact .booking-form-viewport::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 8px; background: white; pointer-events: none; }
+
+/* Callback form: give the cross-origin form the usable width on phones. */
+@media (max-width: 767px) {
+  #contact { padding-block: 3rem; }
+  #contact > div { padding-inline: 0; }
+  #contact .contact-panel { padding: 24px 18px 18px; border-radius: 0; border-inline: 0; }
+  #contact .contact-panel > .grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  #contact .contact-panel > .grid > * { min-width: 0; }
+  #contact .contact-panel > .grid > :first-child { overflow-wrap: anywhere; }
+  #contact .contact-panel > .grid > :first-child a[href^="tel:"] { font-size: clamp(25px, 8.3vw, 34px); }
+  #contact .contact-panel > .grid > :last-child { margin-inline: -7px; padding: 24px 12px 20px; border-radius: 20px; }
+  #contact .contact-panel > .grid > :last-child > h3 { font-size: 22px; line-height: 1.2; }
+  #contact .contact-panel > .grid > :last-child > :is(h3, p) { margin-inline: 0; }
+  #contact .contact-panel > .grid > :last-child > div { margin-top: 16px; }
+  #contact .booking-form-viewport iframe { height: 480px; }
+  #contact .booking-form-viewport + p { overflow-wrap: anywhere; }
+}
+@media (min-width: 361px) and (max-width: 380px) {
+  #contact .booking-form-viewport { margin-inline: -5px; width: calc(100% + 10px); }
+}
+@media (max-width: 360px) {
+  #contact .contact-panel { padding-inline: 16px; }
+  #contact .contact-panel > .grid > :last-child { padding-inline: 12px; }
+  #contact .booking-form-viewport iframe { height: 540px; }
+}
