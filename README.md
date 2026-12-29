@@ -54,7 +54,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ### Статическая сборка для GitHub Pages
 
-`bash scripts/build-pages.sh` создаёт `out/` с доменом, robots.txt и sitemap.xml. Сборка не публикует серверный API: форма обратного звонка работает через официальный встроенный интерфейс Яндекс Форм. Для публикации синхронизируйте только `out/` в репозиторий `landing-preview`, сохраняя `CNAME`.
+`bash scripts/build-pages.sh` создаёт `out/` с доменом, robots.txt и sitemap.xml. Сборка не публикует серверный API: форма обратного звонка работает через официальный встроенный интерфейс Яндекс Форм. Для публикации синхронизируйте только `out/` в репозиторий [`yakov-dorozhkin-static`](https://github.com/peterdorozhkin/yakov-dorozhkin-static), сохраняя `CNAME`.
 
 ### Обратный звонок через Яндекс Формы (без backend)
 
